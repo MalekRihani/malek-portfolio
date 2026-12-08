@@ -16,6 +16,7 @@
 <meta property="profile:last_name" content="Rihani">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Malek Rihani — Data Scientist & AI Engineer">
+<meta name="theme-color" content="#05070f">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,305 +31,437 @@
     {"@type": "CollegeOrUniversity", "name": "Higher School of Digital Economy (ESEN), University of Manouba"}
   ],
   "knowsAbout": ["Data Science", "Machine Learning", "Generative AI", "Retrieval-Augmented Generation", "LLM agents", "Computer Vision", "Deep Learning", "Football analytics"],
-  "sameAs": [
-    "https://www.linkedin.com/in/malek-rihani",
-    "https://github.com/MalekRihani"
-  ]
+  "sameAs": ["https://www.linkedin.com/in/malek-rihani", "https://github.com/MalekRihani"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --accent:#2563eb; --accent-2:#0ea5e9; --ink:#0f172a; --muted:#64748b; --bg:#f4f6fb; --card:#ffffff;
-  --line:#e2e8f0; --chip:#eef2ff; --chip-ink:#3730a3; --shadow:0 6px 24px rgba(15,23,42,.06);
-}
-[data-theme="dark"]{
-  --ink:#e2e8f0; --muted:#94a3b8; --bg:#0b1120; --card:#111a2e; --line:#1e293b; --chip:#1e2a4a; --chip-ink:#a5b4fc;
-  --shadow:0 6px 24px rgba(0,0,0,.35);
+  --bg:#05070f; --bg2:#0a0f1f; --ink:#e6ebf5; --muted:#8b96ad; --line:rgba(148,163,184,.14);
+  --glass:rgba(15,23,42,.55); --glass2:rgba(30,41,59,.45);
+  --c1:#22d3ee; --c2:#818cf8; --c3:#a78bfa; --ok:#34d399;
+  --grad:linear-gradient(120deg,var(--c1),var(--c2) 55%,var(--c3));
+  --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .3s,color .3s}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
+a{color:var(--c1);text-decoration:none}
+::selection{background:rgba(34,211,238,.3)}
 
-/* NAV */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
-.nav-in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:800;font-size:1.15rem;color:var(--ink)}
-.brand span{color:var(--accent)}
-.menu{display:flex;gap:4px;align-items:center}
-.menu a{color:var(--ink);padding:7px 12px;border-radius:8px;font-weight:500;font-size:.94rem}
-.menu a:hover{background:var(--chip);text-decoration:none}
-.menu a.cta{background:var(--accent);color:#fff}
-.icon-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:1rem;margin-left:6px}
-.burger{display:none}
-@media (max-width:820px){
-  .menu{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px}
-  .menu.open{display:flex}
-  .burger{display:inline-block}
+/* ---------- BACKGROUND ---------- */
+#bg{position:fixed;inset:0;z-index:-3;width:100%;height:100%}
+.glow{position:fixed;z-index:-2;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;animation:float 18s ease-in-out infinite}
+.glow.g1{width:520px;height:520px;background:#0891b2;top:-160px;left:-120px}
+.glow.g2{width:480px;height:480px;background:#6366f1;top:30%;right:-160px;animation-delay:-6s}
+.glow.g3{width:420px;height:420px;background:#7c3aed;bottom:-180px;left:25%;animation-delay:-12s;opacity:.22}
+@keyframes float{50%{transform:translate(40px,-30px) scale(1.08)}}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);opacity:.5}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 20px;border-radius:16px;
+  background:rgba(8,12,24,.6);backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:600;color:var(--ink);font-size:1rem;letter-spacing:.3px}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:2px;align-items:center}
+.menu a{color:var(--muted);padding:7px 12px;border-radius:10px;font-size:.9rem;font-weight:500;transition:.2s}
+.menu a:hover,.menu a.active{color:var(--ink);background:rgba(148,163,184,.1)}
+.menu a.cta{color:#04111a;background:var(--grad);font-weight:700;margin-left:6px}
+.menu a.cta:hover{filter:brightness(1.1)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+@media (max-width:860px){
+  .menu{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;padding:10px;border-radius:16px;background:rgba(8,12,24,.95);border:1px solid var(--line)}
+  .menu.open{display:flex}.burger{display:block}
 }
 
-/* HERO */
-.banner{height:230px;background:
-  radial-gradient(circle at 20% 30%,rgba(14,165,233,.55),transparent 45%),
-  radial-gradient(circle at 80% 20%,rgba(99,102,241,.6),transparent 45%),
-  linear-gradient(135deg,#0f172a,#1e3a8a 60%,#2563eb);position:relative;overflow:hidden}
-.banner canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-.hero{display:grid;grid-template-columns:300px 1fr;gap:28px;margin-top:-90px;position:relative}
-@media (max-width:820px){.hero{grid-template-columns:1fr}}
-.profile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;box-shadow:var(--shadow);align-self:start;position:sticky;top:80px}
-@media (max-width:820px){.profile{position:static}}
-.avatar{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;border:4px solid var(--card);box-shadow:0 0 0 3px var(--accent);background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.4rem;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.profile h1{font-size:1.4rem;margin:4px 0 2px}
-.profile .role{color:var(--muted);font-size:.92rem;margin-bottom:14px}
-.counters{display:flex;justify-content:space-around;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:14px 0}
-.counters b{display:block;font-size:1.3rem;color:var(--accent)}
-.counters span{font-size:.78rem;color:var(--muted)}
-.socials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.socials a{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.2s}
-.socials a:hover{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
-.socials svg{width:19px;height:19px;fill:currentColor}
-.btn-cv{display:block;margin-top:16px;background:var(--accent);color:#fff;padding:10px;border-radius:10px;font-weight:600}
-.btn-cv:hover{text-decoration:none;opacity:.92}
-.status{margin-top:12px;font-size:.82rem;color:var(--muted)}
-.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px;animation:pulse 1.8s infinite}
-@keyframes pulse{50%{opacity:.35}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+section{padding:90px 0 20px}
+.eyebrow{font-family:var(--mono);color:var(--c1);font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+h2.title{font-size:clamp(1.7rem,3.2vw,2.3rem);margin:6px 0 28px;letter-spacing:-.5px}
+h2.title span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px)}
 
-/* CONTENT */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);margin-bottom:22px}
-.panel h2{margin:0 0 14px;font-size:1.3rem;display:flex;align-items:center;gap:10px}
-.panel h2::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2))}
-.typed{color:var(--accent);font-weight:700}
-.typed::after{content:"|";animation:blink 1s infinite;margin-left:2px}
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px;padding-top:110px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;text-align:center;padding-top:120px}.hero .actions,.hero .chips{justify-content:center}}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;color:var(--ok);border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:5px 12px;border-radius:30px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);line-height:1.04;margin:18px 0 10px;letter-spacing:-2px;font-weight:800}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:clamp(1rem,2vw,1.2rem);color:var(--muted);min-height:1.8em}
+.role b{color:var(--c1);font-weight:600}
+.role b::after{content:"▍";animation:blink 1s infinite;color:var(--c1);margin-left:2px}
 @keyframes blink{50%{opacity:0}}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:.86rem}
-.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.post{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;transition:.25s;position:relative;background:var(--card)}
-.post:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent)}
-.post .pin{position:absolute;top:16px;right:18px;font-size:.72rem;font-weight:700;background:var(--accent);color:#fff;padding:2px 8px;border-radius:6px}
-.post h3{margin:0 0 4px;font-size:1.12rem;padding-right:50px}
-.post .meta{font-size:.82rem;color:var(--muted);margin-bottom:8px}
-.post p{margin:0 0 10px;font-size:.95rem}
-.post .result{background:var(--chip);color:var(--chip-ink);border-radius:8px;padding:7px 12px;font-size:.88rem;margin-bottom:10px;font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.76rem;background:var(--chip);color:var(--chip-ink);padding:2px 10px;border-radius:20px}
-.more{display:inline-block;margin-top:10px;font-weight:600;font-size:.9rem}
-.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
-.tl .it{position:relative;margin-bottom:18px}
-.tl .it::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--chip)}
-.tl .when{font-size:.82rem;color:var(--muted)}
-.tl .where{color:var(--accent);font-size:.9rem}
-.tl ul{margin:4px 0 0;padding-left:18px;font-size:.93rem}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.cert{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:center}
-.cert .ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.lead{color:#b6c0d4;max-width:560px;font-size:1.05rem;margin:18px 0 26px}
+@media (max-width:860px){.lead{margin-left:auto;margin-right:auto}}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.25s;border:1px solid var(--line);color:var(--ink);background:rgba(148,163,184,.06)}
+.btn:hover{border-color:var(--c1);box-shadow:0 0 0 1px var(--c1),0 0 24px rgba(34,211,238,.25);transform:translateY(-2px)}
+.btn.primary{background:var(--grad);color:#04111a;border:none}
+.btn.primary:hover{box-shadow:0 10px 40px rgba(99,102,241,.45)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.stat{padding:12px 18px;border-radius:14px;min-width:110px}
+.stat b{display:block;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+.avatar-wrap{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:auto}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c3),var(--c1));animation:spin 8s linear infinite;filter:blur(1px)}
+.ring::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:inherit;filter:blur(40px);opacity:.35;z-index:-1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1e293b,#05070f 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--mono);font-size:4.5rem;font-weight:700}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar .ini{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orbit{position:absolute;font-family:var(--mono);font-size:.75rem;padding:6px 11px;border-radius:10px;background:rgba(8,12,24,.85);border:1px solid var(--line);white-space:nowrap;animation:bob 5s ease-in-out infinite}
+.orbit.o1{top:6%;left:-8%}.orbit.o2{top:46%;right:-22%;animation-delay:-1.6s}.orbit.o3{bottom:4%;left:2%;animation-delay:-3.2s}
+.orbit em{color:var(--c1);font-style:normal}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+.about .glass{padding:28px}
+.about p{color:#b6c0d4;margin:0 0 14px}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.fact .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);flex-shrink:0}
+.fact small{display:block;color:var(--muted);font-size:.78rem}
+
+/* ---------- PROJECTS ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 24px}
+.filters button{font:inherit;font-size:.85rem;color:var(--muted);background:rgba(148,163,184,.06);border:1px solid var(--line);padding:7px 15px;border-radius:30px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{color:#04111a;background:var(--grad);border-color:transparent;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{position:relative;padding:24px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+.card::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 70%);left:var(--mx,-999px);top:var(--my,-999px);transform:translate(-50%,-50%);pointer-events:none;transition:opacity .3s;opacity:0}
+.card:hover{transform:translateY(-6px)}
+.card:hover::before,.card:hover::after{opacity:1}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card .icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;background:var(--glass2);border:1px solid var(--line)}
+.badge{font-family:var(--mono);font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.5px}
+.badge.new{color:var(--c1);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35)}
+.badge.top{color:#fbbf24;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35)}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card .meta{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:10px}
+.card p{color:#b6c0d4;font-size:.93rem;margin:0 0 14px}
+.result{font-family:var(--mono);font-size:.8rem;color:var(--c1);background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.18);border-radius:10px;padding:8px 12px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-family:var(--mono);font-size:.7rem;color:#c7d2fe;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.22);padding:3px 9px;border-radius:7px}
+.card .links{margin-top:16px;display:flex;gap:16px;font-size:.88rem;font-weight:600}
+.card .links a:hover{text-decoration:underline}
+
+/* ---------- GITHUB ---------- */
+.gh-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.repo{padding:18px 20px;display:flex;flex-direction:column;transition:.25s}
+.repo:hover{border-color:rgba(34,211,238,.5);transform:translateY(-3px)}
+.repo h4{margin:0 0 6px;font-family:var(--mono);font-size:.92rem;color:var(--ink);word-break:break-word}
+.repo h4::before{content:"❯ ";color:var(--c1)}
+.repo p{font-size:.85rem;color:var(--muted);margin:0 0 12px;flex:1}
+.repo .rmeta{display:flex;gap:14px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.skeleton{height:120px;border-radius:20px;background:linear-gradient(90deg,var(--glass) 25%,var(--glass2) 50%,var(--glass) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* ---------- TIMELINE ---------- */
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c1),var(--c3),transparent)}
+.it{position:relative;margin-bottom:18px;padding:20px 24px}
+.it::before{content:"";position:absolute;left:-28px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c1);box-shadow:0 0 14px var(--c1)}
+.it .when{font-family:var(--mono);font-size:.75rem;color:var(--c1)}
+.it h3{margin:4px 0 2px;font-size:1.05rem}
+.it .where{color:var(--muted);font-size:.88rem}
+.it ul{margin:8px 0 0;padding-left:18px;color:#b6c0d4;font-size:.9rem}
+
+/* ---------- SKILLS ---------- */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.skill{padding:22px}
+.skill h3{margin:0 0 12px;font-size:1rem;display:flex;align-items:center;gap:10px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.cert{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.cert .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#04111a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;font-family:var(--mono);flex-shrink:0}
 .cert small{color:var(--muted)}
-.skill{margin-bottom:10px}
-.skill b{font-size:.9rem}
-.skill .chips{margin-top:4px}
-footer{text-align:center;color:var(--muted);font-size:.86rem;padding:30px 0 40px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+
+/* ---------- CONTACT ---------- */
+.contact{text-align:center;padding:50px 28px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:8px 0 10px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+.contact .actions{justify-content:center}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:40px 0 50px;font-family:var(--mono)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<div class="grid"></div>
 
 <nav>
-  <div class="nav-in">
-    <a class="brand" href="#accueil">Malek<span>.</span>Rihani</a>
-    <div style="display:flex;align-items:center">
-      <div class="menu" id="menu">
-        <a href="#accueil">Home</a>
-        <a href="#apropos">About</a>
-        <a href="#projets">Projects</a>
-        <a href="#parcours">Experience</a>
-        <a href="#certifications">Certifications</a>
-        <a href="cv.html" target="_blank">CV</a>
-        <a class="cta" href="mailto:malek.rihani090@gmail.com">Contact me</a>
-      </div>
-      <button class="icon-btn" id="theme" title="Light / dark mode" aria-label="Toggle theme">🌙</button>
-      <button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
-    </div>
+  <a class="brand" href="#home">&lt;<b>Malek</b>.Rihani /&gt;</a>
+  <div class="menu" id="menu">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#github">GitHub</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="cv.html" target="_blank">CV</a>
+    <a class="cta" href="#contact">Contact</a>
   </div>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
 </nav>
 
-<div class="banner" id="accueil"><canvas id="net"></canvas></div>
+<main class="wrap">
 
-<div class="wrap">
-<div class="hero">
-
-  <!-- PROFILE -->
-  <aside class="profile reveal">
-    <div class="avatar"><img src="photo.jpg" alt="Malek Rihani" onerror="this.parentNode.textContent='MR'"></div>
-    <h1>Malek Rihani</h1>
-    <div class="role">Data Scientist & AI Engineer</div>
-    <div class="socials">
-      <a href="https://github.com/MalekRihani" target="_blank" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.300.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
-      <a href="https://www.linkedin.com/in/malek-rihani" target="_blank" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.300 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
-      <a href="mailto:malek.rihani090@gmail.com" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a>
-      <a href="tel:+21651841996" title="Phone"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
-    </div>
-    <div class="counters">
-      <div><b data-count="6">0</b><span>Projects</span></div>
-      <div><b data-count="1">0</b><span>Publication</span></div>
-      <div><b data-count="3">0</b><span>Certifications</span></div>
-    </div>
-    <div style="font-size:.88rem;color:var(--muted)">📍 Tunis, Tunisia<br>🗣️ Arabic · French · English</div>
-    <a class="btn-cv" href="cv.html" target="_blank">⬇ Download my CV</a>
-    <div class="status"><i></i>Available immediately</div>
-  </aside>
-
-  <!-- MAIN -->
-  <main>
-    <section class="panel reveal" id="apropos">
-      <h2>About</h2>
-      <p style="font-size:1.08rem;margin-top:0">Hi, I’m Malek — <span class="typed" id="typed"></span></p>
-      <p>I hold a <b>Master’s degree in Data Science</b> and a <b>Bachelor’s degree in Business Computing</b> (highest honours). I love turning real-world data into concrete solutions, from experimentation all the way to production.</p>
-      <p>During my research internship at <b>Institut Pascal</b> (Clermont Auvergne University, France), I worked on deep learning and computer vision; our work was <b>accepted at the VISAPP 2027 conference</b>. I am also passionate about generative AI (RAG, agents) and football analytics.</p>
-    </section>
-
-    <section class="panel reveal" id="projets">
-      <h2>Projects</h2>
-      <div class="filters" id="filters">
-        <button class="on" data-f="all">All</button>
-        <button data-f="genai">Generative AI</button>
-        <button data-f="cv">Computer Vision</button>
-        <button data-f="ml">Machine Learning</button>
-        <button data-f="sport">Sport</button>
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="reveal">
+      <span class="status"><i></i>Available immediately · Tunis, Tunisia</span>
+      <h1>Hi, I’m <span class="grad">Malek Rihani</span></h1>
+      <div class="role">&gt; <b id="typed"></b></div>
+      <p class="lead">I build AI systems that turn real-world data into working products — from <strong>LLM agents and RAG</strong> to <strong>computer vision</strong> research accepted at <strong>VISAPP 2027</strong>.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View my work →</a>
+        <a class="btn" href="cv.html" target="_blank">Download CV</a>
+        <a class="btn" href="https://github.com/MalekRihani" target="_blank" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/malek-rihani" target="_blank" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
       </div>
+      <div class="chips">
+        <div class="stat glass"><b data-count="6">0</b><span>Projects</span></div>
+        <div class="stat glass"><b data-count="1">0</b><span>Paper · VISAPP 2027</span></div>
+        <div class="stat glass"><b data-count="89" data-suffix="%">0</b><span>Recall · churn model</span></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="avatar-wrap">
+        <div class="ring"></div>
+        <div class="avatar"><img src="photo.jpg" alt="Malek Rihani" onerror="this.outerHTML='<span class=ini>MR</span>'"></div>
+        <div class="orbit o1"><em>LLM</em> · RAG · Agents</div>
+        <div class="orbit o2"><em>CV</em> · YOLOv8 · PyTorch</div>
+        <div class="orbit o3"><em>ML</em> · XGBoost · SQL</div>
+      </div>
+    </div>
+  </header>
 
-      <article class="post" data-cat="cv">
-        <span class="pin">TOP</span>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="eyebrow">01 · About</div>
+    <h2 class="title">From data to <span>deployed AI</span></h2>
+    <div class="about">
+      <div class="glass reveal">
+        <p>I hold a <strong>Master’s degree in Data Science</strong> and a <strong>Bachelor’s degree in Business Computing</strong> (highest honours). I love turning real-world data into concrete solutions, from experimentation all the way to production.</p>
+        <p>During my research internship at <strong>Institut Pascal</strong> (Clermont Auvergne University, France), I built deep learning pipelines for computer vision; our work was <strong>accepted at VISAPP 2027</strong>. At <strong>BIAT</strong>, I took a churn model from raw SQL data to a REST API used by business teams.</p>
+        <p style="margin:0">Today I focus on <strong>generative AI</strong> — RAG systems and LLM agents — and on <strong>sports analytics</strong>, my other passion.</p>
+      </div>
+      <div class="facts">
+        <div class="fact glass reveal"><div class="ic">🎓</div><div><b>Master’s in Data Science</b><small>ISAMM · University of Manouba</small></div></div>
+        <div class="fact glass reveal"><div class="ic">📄</div><div><b>Paper accepted · VISAPP 2027</b><small>Deep learning & computer vision</small></div></div>
+        <div class="fact glass reveal"><div class="ic">🏦</div><div><b>Data Science · BIAT</b><small>Churn prediction deployed as an API</small></div></div>
+        <div class="fact glass reveal"><div class="ic">🗣️</div><div><b>Arabic · French · English</b><small>Based in Tunis, Tunisia</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="eyebrow">02 · Featured projects</div>
+    <h2 class="title">Things I’ve <span>built</span></h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="genai">Generative AI</button>
+      <button data-f="cv">Computer Vision</button>
+      <button data-f="ml">Machine Learning</button>
+      <button data-f="sport">Sport</button>
+    </div>
+    <div class="cards">
+
+      <article class="card glass reveal" data-cat="genai">
+        <div class="top"><div class="icon">🧠</div><span class="badge new">NEW</span></div>
+        <h3>RAG Document Assistant</h3>
+        <div class="meta">2026 · Generative AI</div>
+        <p>Question-answering assistant over PDF documents that answers only from the sources and cites them. Retrieve → generate pipeline orchestrated with LangGraph, served with FastAPI and Docker.</p>
+        <div class="tags"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
+        <div class="links"><a href="https://github.com/MalekRihani/rag-assistant" target="_blank">View code →</a></div>
+      </article>
+
+      <article class="card glass reveal" data-cat="genai sport">
+        <div class="top"><div class="icon">🤖</div><span class="badge new">NEW</span></div>
+        <h3>Football SQL Agent</h3>
+        <div class="meta">2026 · LLM agent</div>
+        <p>LLM agent that answers football questions in natural language by writing and running SQL on 230 real matches and 5,687 shots. Read-only by design; every answer comes with its SQL.</p>
+        <div class="result">“Top scorer, World Cup 2022?” → Mbappé (8), Messi (7)</div>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Tool calling</span><span class="tag">Llama 3.1 / GPT</span><span class="tag">SQLite</span><span class="tag">FastAPI</span></div>
+        <div class="links"><a href="https://github.com/MalekRihani/football-sql-agent" target="_blank">View code →</a></div>
+      </article>
+
+      <article class="card glass reveal" data-cat="cv">
+        <div class="top"><div class="icon">🔬</div><span class="badge top">RESEARCH</span></div>
         <h3>Deep Learning & Computer Vision Research</h3>
-        <div class="meta">📅 2026 · 🏛️ Institut Pascal, Clermont Auvergne University</div>
-        <p>End-to-end deep learning pipelines: image preparation and augmentation, training and comparison of several architectures, evaluation metrics and quantitative analysis of results.</p>
-        <div class="result">📄 Paper accepted at the international conference VISAPP 2027</div>
+        <div class="meta">2026 · Institut Pascal, France</div>
+        <p>End-to-end deep learning pipelines: image preparation and augmentation, training and comparison of several architectures, evaluation metrics and quantitative analysis.</p>
+        <div class="result">Paper accepted · VISAPP 2027</div>
         <div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">Data augmentation</span></div>
       </article>
 
-      <article class="post" data-cat="genai">
-        <span class="pin">NEW</span>
-        <h3>RAG Document Assistant</h3>
-        <div class="meta">📅 2026 · 🧠 Generative AI · Personal project</div>
-        <p>Question-answering assistant over PDF documents that answers only from the sources and cites them. <i>Retrieve → generate</i> pipeline orchestrated with LangGraph, served through a FastAPI API and containerised with Docker.</p>
-        <div class="tags"><span class="tag">LLM (Llama / GPT)</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
-        <a class="more" href="https://github.com/MalekRihani/rag-assistant" target="_blank">View code →</a>
-      </article>
-
-      <article class="post" data-cat="sport ml">
-        <h3>Football Expected Goals (xG)</h3>
-        <div class="meta">📅 2026 · ⚽ Football analytics · Personal project</div>
-        <p>Goal-probability model trained on 5,606 shots from the 2018 and 2022 World Cups and Euro 2020 and 2024 (StatsBomb Open Data), validated by match and benchmarked against StatsBomb’s professional model.</p>
-        <div class="result">📊 ROC AUC 0.786 on unseen matches (StatsBomb reference: 0.828)</div>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">StatsBomb</span><span class="tag">Calibration</span></div>
-        <a class="more" href="https://github.com/MalekRihani/football-xg-model" target="_blank">View code →</a>
-      </article>
-
-      <article class="post" data-cat="genai sport">
-        <span class="pin">NEW</span>
-        <h3>Football SQL Agent</h3>
-        <div class="meta">📅 2026 · 🤖 LLM agent · Personal project</div>
-        <p>LLM agent that answers football questions in natural language by writing and running SQL on a real database of 230 matches and 5,687 shots (World Cups 2018 & 2022, Euros 2020 & 2024). Read-only by design, and every answer comes with the SQL it used.</p>
-        <div class="result">💬 “Top scorer at the 2022 World Cup?” → Mbappé (8), ahead of Messi (7)</div>
-        <div class="tags"><span class="tag">LangGraph</span><span class="tag">ReAct agent</span><span class="tag">Tool calling</span><span class="tag">Llama 3.1 / GPT</span><span class="tag">SQLite</span><span class="tag">FastAPI</span></div>
-        <a class="more" href="https://github.com/MalekRihani/football-sql-agent" target="_blank">View code →</a>
-      </article>
-
-      <article class="post" data-cat="cv sport">
-        <span class="pin">NEW</span>
+      <article class="card glass reveal" data-cat="cv sport">
+        <div class="top"><div class="icon">🎥</div><span class="badge new">NEW</span></div>
         <h3>Football Player Tracking</h3>
-        <div class="meta">📅 2026 · 🎥 Computer Vision · Personal project</div>
-        <p>Computer-vision pipeline that detects and tracks players and the ball in match footage, assigns each player to a team by clustering shirt colours, and produces an annotated video, position heatmaps and statistics.</p>
-        <div class="tags"><span class="tag">YOLOv8</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">K-Means</span><span class="tag">Matplotlib</span></div>
-        <a class="more" href="https://github.com/MalekRihani/football-player-tracking" target="_blank">View code →</a>
+        <div class="meta">2026 · Computer Vision</div>
+        <p>Detects and tracks players and the ball in match footage, assigns each player to a team by clustering shirt colours, and produces an annotated video, heatmaps and statistics.</p>
+        <div class="tags"><span class="tag">YOLOv8</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">K-Means</span></div>
+        <div class="links"><a href="https://github.com/MalekRihani/football-player-tracking" target="_blank">View code →</a></div>
       </article>
 
-      <article class="post" data-cat="ml">
+      <article class="card glass reveal" data-cat="ml sport">
+        <div class="top"><div class="icon">⚽</div></div>
+        <h3>Football Expected Goals (xG)</h3>
+        <div class="meta">2026 · Sports analytics</div>
+        <p>Goal-probability model trained on 5,606 shots from the 2018 & 2022 World Cups and Euros 2020 & 2024, validated by match and benchmarked against StatsBomb’s professional model.</p>
+        <div class="result">ROC AUC 0.786 on unseen matches (StatsBomb: 0.828)</div>
+        <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">StatsBomb</span><span class="tag">Calibration</span></div>
+        <div class="links"><a href="https://github.com/MalekRihani/football-xg-model" target="_blank">View code →</a></div>
+      </article>
+
+      <article class="card glass reveal" data-cat="ml">
+        <div class="top"><div class="icon">🏦</div></div>
         <h3>Customer Churn Prediction</h3>
-        <div class="meta">📅 2024 · 🏦 BIAT – Banque Internationale Arabe de Tunisie</div>
+        <div class="meta">2024 · BIAT – Banque Internationale Arabe de Tunisie</div>
         <p>Predictive model of customer churn, from data extraction (SQL, Python) to deployment as a REST API for business teams.</p>
-        <div class="result">🎯 89% recall with XGBoost</div>
+        <div class="result">89% recall with XGBoost</div>
         <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">Flask</span></div>
       </article>
-    </section>
 
-    <section class="panel reveal" id="parcours">
-      <h2>Experience</h2>
-      <div class="tl">
-        <div class="it"><div class="when">Apr. 2026 – Sept. 2026</div><b>Research Intern — Deep Learning & Computer Vision</b><div class="where">Institut Pascal, Clermont Auvergne University, France</div>
-          <ul><li>End-to-end training pipelines, comparison of architectures, evaluation metrics.</li><li>Work accepted at VISAPP 2027.</li></ul></div>
-        <div class="it"><div class="when">2024 – 2026</div><b>Master’s in Data Science and Information Retrieval</b><div class="where">ISAMM, University of Manouba, Tunisia</div></div>
-        <div class="it"><div class="when">Jan. 2024 – Apr. 2024</div><b>Data Science Intern</b><div class="where">BIAT – Banque Internationale Arabe de Tunisie, Tunis</div>
-          <ul><li>Customer churn prediction model (XGBoost, 89% recall), deployed as a REST API.</li></ul></div>
-        <div class="it"><div class="when">2021 – 2024</div><b>Bachelor’s in Business Computing — highest honours</b><div class="where">ESEN, University of Manouba, Tunisia</div></div>
+    </div>
+  </section>
+
+  <!-- GITHUB (live) -->
+  <section id="github">
+    <div class="gh-head">
+      <div><div class="eyebrow">03 · Open source</div><h2 class="title">Live from <span>GitHub</span></h2></div>
+      <a class="btn" href="https://github.com/MalekRihani?tab=repositories" target="_blank" style="margin-bottom:28px">All repositories →</a>
+    </div>
+    <div class="repos" id="repos">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="eyebrow">04 · Journey</div>
+    <h2 class="title">Experience & <span>education</span></h2>
+    <div class="tl">
+      <div class="it glass reveal"><div class="when">Apr. 2026 – Sept. 2026</div><h3>Research Intern — Deep Learning & Computer Vision</h3><div class="where">Institut Pascal, Clermont Auvergne University, France</div>
+        <ul><li>End-to-end training pipelines, comparison of architectures, evaluation metrics.</li><li>Work accepted at VISAPP 2027.</li></ul></div>
+      <div class="it glass reveal"><div class="when">2024 – 2026</div><h3>Master’s in Data Science and Information Retrieval</h3><div class="where">ISAMM, University of Manouba, Tunisia</div></div>
+      <div class="it glass reveal"><div class="when">Jan. 2024 – Apr. 2024</div><h3>Data Science Intern</h3><div class="where">BIAT – Banque Internationale Arabe de Tunisie, Tunis</div>
+        <ul><li>Customer churn prediction model (XGBoost, 89% recall), deployed as a REST API.</li></ul></div>
+      <div class="it glass reveal"><div class="when">2021 – 2024</div><h3>Bachelor’s in Business Computing — highest honours</h3><div class="where">ESEN, University of Manouba, Tunisia</div></div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="eyebrow">05 · Stack</div>
+    <h2 class="title">Skills & <span>certifications</span></h2>
+    <div class="skills">
+      <div class="skill glass reveal"><h3>🧠 Generative AI</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">AI agents</span><span class="tag">Tool calling</span><span class="tag">ChromaDB</span><span class="tag">Embeddings</span></div></div>
+      <div class="skill glass reveal"><h3>👁️ Deep learning & vision</h3><div class="tags"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">YOLOv8</span><span class="tag">Object tracking</span><span class="tag">OpenCV</span></div></div>
+      <div class="skill glass reveal"><h3>📈 Machine learning</h3><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Statistics</span><span class="tag">SHAP</span><span class="tag">LIME</span></div></div>
+      <div class="skill glass reveal"><h3>⚙️ Production & data</h3><div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">MLflow</span><span class="tag">Git</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></div>
+    </div>
+    <div class="certs">
+      <div class="cert glass reveal"><div class="ic">NV</div><div><b>Deep Learning</b><br><small>NVIDIA</small></div></div>
+      <div class="cert glass reveal"><div class="ic">IBM</div><div><b>Data Science</b><br><small>IBM</small></div></div>
+      <div class="cert glass reveal"><div class="ic">DC</div><div><b>AI Engineer for Data Scientists</b><br><small>DataCamp</small></div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact glass reveal">
+      <div class="eyebrow">06 · Contact</div>
+      <h2>Let’s build something <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">intelligent</span></h2>
+      <p>Open to Data Scientist, AI Engineer and computer vision roles — in Tunisia or abroad.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:malek.rihani090@gmail.com">✉ malek.rihani090@gmail.com</a>
+        <a class="btn" href="tel:+21651841996">☎ +216 51 841 996</a>
+        <a class="btn" href="https://www.linkedin.com/in/malek-rihani" target="_blank">LinkedIn</a>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <section class="panel reveal" id="competences">
-      <h2>Skills</h2>
-      <div class="skill"><b>Generative AI</b><div class="tags chips"><span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">AI agents</span><span class="tag">Tool calling</span><span class="tag">ChromaDB</span><span class="tag">Embeddings</span></div></div>
-      <div class="skill"><b>Machine learning</b><div class="tags chips"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Statistics</span><span class="tag">SHAP</span><span class="tag">LIME</span></div></div>
-      <div class="skill"><b>Deep learning & vision</b><div class="tags chips"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">YOLOv8</span><span class="tag">Object tracking</span><span class="tag">OpenCV</span><span class="tag">Image augmentation</span></div></div>
-      <div class="skill"><b>Production & data</b><div class="tags chips"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">MLflow</span><span class="tag">Git</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></div>
-    </section>
-
-    <section class="panel reveal" id="certifications">
-      <h2>Certifications</h2>
-      <div class="grid2">
-        <div class="cert"><div class="ic">NV</div><div><b>Deep Learning</b><br><small>NVIDIA</small></div></div>
-        <div class="cert"><div class="ic">IBM</div><div><b>Data Science</b><br><small>IBM</small></div></div>
-        <div class="cert"><div class="ic">DC</div><div><b>AI Engineer for Data Scientists Associate</b><br><small>DataCamp</small></div></div>
-      </div>
-    </section>
-  </main>
-</div>
-</div>
-
-<footer>
-  © <span id="year"></span> Malek Rihani · malek.rihani090@gmail.com · +216 51 841 996 · Tunis, Tunisia
-</footer>
+<footer>© <span id="year"></span> Malek Rihani · Built with care in Tunis</footer>
 
 <script>
-// theme
-const root=document.documentElement, tbtn=document.getElementById('theme');
-function setTheme(t){root.dataset.theme=t;tbtn.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
-let saved=null;try{saved=localStorage.getItem('theme')}catch(e){}
-setTheme(saved||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-tbtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 // mobile menu
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
-// typed text
-const words=['Data Scientist','AI Engineer','Computer Vision researcher','football analytics enthusiast'];
+
+// typed role
+const words=['Data Scientist','AI Engineer','LLM & RAG builder','Computer Vision researcher','Football analytics enthusiast'];
 let wi=0,ci=0,del=false;const el=document.getElementById('typed');
 (function type(){const w=words[wi];el.textContent=w.slice(0,ci);
   if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else{del=!del;if(!del)wi=(wi+1)%words.length}
-  setTimeout(type,del?40:(ci===w.length?1400:85))})();
+  setTimeout(type,del?35:(ci===w.length?1500:80))})();
+
 // project filters
 document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  document.querySelectorAll('.post').forEach(p=>{p.style.display=(b.dataset.f==='all'||p.dataset.cat.split(' ').includes(b.dataset.f))?'':'none'})});
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=(b.dataset.f==='all'||c.dataset.cat.split(' ').includes(b.dataset.f))?'':'none'})});
+
+// spotlight on cards
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
 // reveal + counters
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-  e.target.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count;let i=0;const t=setInterval(()=>{c.textContent=++i;if(i>=n)clearInterval(t)},180)});
-  io.unobserve(e.target)}}),{threshold:.1});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count,s=c.dataset.suffix||'';let i=0;const step=Math.max(1,Math.round(n/30));
+    const t=setInterval(()=>{i=Math.min(n,i+step);c.textContent=i+s;if(i>=n)clearInterval(t)},40)});
+  io.unobserve(e.target)}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
 document.getElementById('year').textContent=new Date().getFullYear();
-// animated network banner
-const cv=document.getElementById('net'),ctx=cv.getContext('2d');let pts=[];
-function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;pts=Array.from({length:Math.round(cv.width/22)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+
+// live GitHub repositories
+const LANG={Python:'#3572A5',JavaScript:'#f1e05a',HTML:'#e34c26',TypeScript:'#3178c6','Jupyter Notebook':'#DA5B0B',CSS:'#563d7c'};
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+fetch('https://api.github.com/users/MalekRihani/repos?sort=updated&per_page=100')
+  .then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(list=>{
+    const repos=list.filter(r=>!r.fork&&r.name.toLowerCase()!=='malekrihani');
+    const box=document.getElementById('repos');
+    if(!repos.length){box.innerHTML='<p style="color:var(--muted)">No public repositories yet.</p>';return}
+    box.innerHTML=repos.map(r=>'<a class="repo glass" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+
+      '<h4>'+esc(r.name)+'</h4><p>'+(esc(r.description)||'No description')+'</p><div class="rmeta">'+
+      (r.language?'<span><span class="dot" style="background:'+(LANG[r.language]||'#8b96ad')+'"></span>'+esc(r.language)+'</span>':'')+
+      '<span>★ '+r.stargazers_count+'</span><span>'+new Date(r.pushed_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'})+'</span></div></a>').join('');
+  })
+  .catch(()=>{document.getElementById('repos').innerHTML='<a class="repo glass" href="https://github.com/MalekRihani?tab=repositories" target="_blank"><h4>github.com/MalekRihani</h4><p>See all my repositories on GitHub.</p></a>'});
+
+// neural-network background
+const cv=document.getElementById('bg'),ctx=cv.getContext('2d');let W,H,pts=[],mouse={x:-999,y:-999};
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.round(Math.min(110,W*H/16000));
+  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.6,c:Math.random()<.5?'34,211,238':'167,139,250'}))}
 size();addEventListener('resize',size);
-(function draw(){ctx.clearRect(0,0,cv.width,cv.height);
-  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
-    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill()}
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
-    if(d<110){ctx.strokeStyle='rgba(255,255,255,'+(1-d/110)+')';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.stroke()}}
+addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function draw(){ctx.clearRect(0,0,W,H);
+  for(const p of pts){if(!still){p.x+=p.vx;p.y+=p.vy}if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    const dm=Math.hypot(p.x-mouse.x,p.y-mouse.y);if(dm<140){p.x+=(p.x-mouse.x)/dm*.6;p.y+=(p.y-mouse.y)/dm*.6}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.3);ctx.fillStyle='rgba('+p.c+',.85)';ctx.fill()}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<130){ctx.strokeStyle='rgba(129,140,248,'+(.22*(1-d/130))+')';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
   requestAnimationFrame(draw)})();
 </script>
 </body>
