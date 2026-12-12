@@ -281,6 +281,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:40px 0 50px
       <button data-f="cv">Computer Vision</button>
       <button data-f="ml">Machine Learning</button>
       <button data-f="sport">Sport</button>
+      <button data-f="health">Health</button>
     </div>
     <div class="cards">
 
@@ -319,6 +320,16 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:40px 0 50px
         <p>Detects and tracks players and the ball in match footage, assigns each player to a team by clustering shirt colours, and produces an annotated video, heatmaps and statistics.</p>
         <div class="tags"><span class="tag">YOLOv8</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">K-Means</span></div>
         <div class="links"><a href="https://github.com/MalekRihani/football-player-tracking" target="_blank">View code →</a></div>
+      </article>
+
+      <article class="card glass reveal" data-cat="cv health">
+        <div class="top"><div class="icon">🚶</div><span class="badge new">NEW</span></div>
+        <h3>Gait Speed from Video: CV + Physics for Health</h3>
+        <div class="meta">2026 · Computer Vision · Health</div>
+        <p>Measures walking speed, cadence and step length of every person in ordinary surveillance footage (PETS 2009), with no markers or calibration pattern. YOLOv8-pose tracking, camera self-calibration from people's height, tilted-camera ground projection, Savitzky-Golay kinematics and FFT cadence. Gait speed is the clinical “sixth vital sign”.</p>
+        <div class="result">12 walkers · 0.61–1.57 m/s · cadence 84–131 steps/min</div>
+        <div class="tags"><span class="tag">YOLOv8-pose</span><span class="tag">ByteTrack</span><span class="tag">Camera geometry</span><span class="tag">Signal processing</span><span class="tag">Biomechanics</span></div>
+        <div class="links"><a href="https://github.com/MalekRihani/gait-speed-vision" target="_blank">View code →</a></div>
       </article>
 
       <article class="card glass reveal" data-cat="ml sport">
