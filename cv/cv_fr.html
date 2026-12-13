@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 10mm 13mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.0pt; color:#222; line-height:1.28; margin:0; }
+h1 { text-align:center; color:#1f3c66; font-family:"DejaVu Sans",Arial,sans-serif; font-size:21pt; margin:0 0 2px; }
+.sub { text-align:center; font-size:9.4pt; color:#333; }
+.contact { text-align:center; font-size:8.8pt; color:#1f3c66; margin-top:2px; }
+h2 { font-family:"DejaVu Sans",Arial,sans-serif; color:#1f3c66; font-size:10.5pt; margin:6px 0 2px; border-bottom:1.2px solid #1f3c66; padding-bottom:1px; }
+.row { display:flex; justify-content:space-between; font-weight:bold; margin-top:4px; }
+.row span:last-child { font-weight:normal; color:#555; white-space:nowrap; }
+.inst { color:#2a5c9a; font-style:italic; }
+ul { margin:2px 0; padding-left:16px; } li { margin:1px 0; }
+td { padding:0.5px 10px 0.5px 0; vertical-align:top; } td.k { font-weight:bold; white-space:nowrap; }
+.cols { display:flex; gap:30px; } .cols > div { flex:1; }
+</style></head><body>
+<h1>Malek Rihani</h1>
+<div class="sub">Data Scientist &amp; Ingénieur IA – Machine Learning, Agents LLM &amp; Vision par ordinateur</div>
+<div class="contact">Tunis, Tunisie (mobile en Europe) • malek.rihani090@gmail.com • +33 6 71 60 08 27 • +216 51 841 996<br>malekrihani.vercel.app • linkedin.com/in/malek-rihani • github.com/MalekRihani</div>
+
+<h2>Profil</h2>
+<ul>
+<li><b>Master en Data Science</b> ; stage de recherche en deep learning en France, travaux acceptés à <b>VISAPP 2027</b>.</li>
+<li>ML de bout en bout : des données aux modèles validés et déployés en API (modèle d’attrition bancaire chez BIAT, rappel de 89 %).</li>
+<li>Conçoit des <b>agents LLM et systèmes RAG</b> (LangGraph, tool calling, recherche vectorielle) et des pipelines de <b>vision par ordinateur</b> (YOLOv8, tracking).</li>
+<li>Évaluation rigoureuse : validation temporelle, baselines, calibration, tests par bootstrap.</li>
+</ul>
+
+<h2>Expérience</h2>
+<div class="row"><span>Stagiaire de recherche — Deep Learning &amp; Vision par ordinateur</span><span>avr. 2026 – sept. 2026</span></div>
+<div class="inst">Institut Pascal, Université Clermont Auvergne, France</div>
+<ul>
+<li>Développement de pipelines d’entraînement complets en Python ; entraînement et comparaison de plusieurs modèles (PyTorch, TensorFlow).</li>
+<li>Définition des métriques d’évaluation et analyse rigoureuse des résultats ; travaux acceptés à VISAPP 2027.</li>
+</ul>
+<div class="row"><span>Stagiaire Data Science</span><span>janv. 2024 – avr. 2024</span></div>
+<div class="inst">BIAT – Banque Internationale Arabe de Tunisie, Tunis</div>
+<ul>
+<li>Recueil des besoins avec les équipes métier ; extraction et nettoyage des données clients en SQL et Python.</li>
+<li>Modèle de prédiction de l’attrition client (XGBoost, rappel de 89 %) déployé en API REST Flask pour les équipes métier.</li>
+</ul>
+
+<h2>Projets <span style="font-weight:normal;font-size:9pt">(code et résultats : github.com/MalekRihani)</span></h2>
+<div class="row"><span>Football SQL Agent — agent LLM avec appel d’outils</span><span>2026</span></div>
+<ul><li>Agent ReAct <b>LangGraph</b> qui répond aux questions en écrivant et exécutant du SQL en lecture seule sur 230 matchs ; service FastAPI.</li></ul>
+<div class="row"><span>Assistant documentaire RAG</span><span>2026</span></div>
+<ul><li>Répond uniquement à partir des passages PDF retrouvés et les cite ; embeddings multilingues, <b>ChromaDB</b>, compatible Llama ou GPT, Docker.</li></ul>
+<div class="row"><span>F1 Race Forecaster — learning to rank + simulation Monte Carlo</span><span>2026</span></div>
+<ul><li>XGBoost LambdaMART + simulateur Plackett–Luce ; testé à l’aveugle sur 2025–2026 : log-loss <b>23 % meilleure</b> que la référence « ordre de la grille ».</li></ul>
+<div class="row"><span>Vitesse de marche par vidéo — vision par ordinateur + physique</span><span>2026</span></div>
+<ul><li>Tracking <b>YOLOv8-pose + ByteTrack</b>, auto-calibration de la caméra et projection au sol pour mesurer vitesse et cadence sur des vidéos réelles.</li></ul>
+
+<h2>Formation</h2>
+<div class="row"><span>Master en Science des Données et Recherche d’Information</span><span>2024 – 2026</span></div>
+<div class="inst">Institut Supérieur des Arts Multimédia de la Manouba (ISAMM), Université de la Manouba</div>
+<div class="row"><span>Licence en Informatique de Gestion — mention Très Bien (16,02/20 en dernière année)</span><span>2021 – 2024</span></div>
+<div class="inst">École Supérieure de l’Économie Numérique (ESEN), Université de la Manouba</div>
+
+<h2>Compétences</h2>
+<table>
+<tr><td class="k">Machine learning</td><td>Scikit-learn, XGBoost, PyTorch, TensorFlow, évaluation de modèles, statistiques, validation temporelle</td></tr>
+<tr><td class="k">LLM &amp; agents</td><td>LangChain, LangGraph, tool calling, RAG, embeddings, recherche vectorielle (ChromaDB)</td></tr>
+<tr><td class="k">Vision</td><td>YOLOv8, estimation de pose, ByteTrack, OpenCV</td></tr>
+<tr><td class="k">Ingénierie</td><td>Python, SQL (PostgreSQL, Oracle), FastAPI, Flask, Docker, Git, GitHub Actions, MLflow</td></tr>
+</table>
+
+<div class="cols">
+<div><h2>Certifications</h2>
+<ul><li>DataCamp — AI Engineer for Data Scientists Associate • NVIDIA — Deep Learning • IBM — Data Science</li></ul></div>
+<div style="flex:0.6"><h2>Langues</h2>
+<ul><li>Français, anglais — courant • Arabe — langue maternelle</li></ul></div>
+</div>
+</body></html>
