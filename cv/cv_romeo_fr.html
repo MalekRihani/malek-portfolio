@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 10mm 13mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.0pt; color:#222; line-height:1.28; margin:0; }
+h1 { text-align:center; color:#1f3c66; font-family:"DejaVu Sans",Arial,sans-serif; font-size:21pt; margin:0 0 2px; }
+.sub { text-align:center; font-size:9.4pt; color:#333; }
+.contact { text-align:center; font-size:8.8pt; color:#1f3c66; margin-top:2px; }
+h2 { font-family:"DejaVu Sans",Arial,sans-serif; color:#1f3c66; font-size:10.5pt; margin:6px 0 2px; border-bottom:1.2px solid #1f3c66; padding-bottom:1px; }
+.row { display:flex; justify-content:space-between; font-weight:bold; margin-top:4px; }
+.row span:last-child { font-weight:normal; color:#555; white-space:nowrap; }
+.inst { color:#2a5c9a; font-style:italic; }
+ul { margin:2px 0; padding-left:16px; } li { margin:1px 0; }
+td { padding:0.5px 10px 0.5px 0; vertical-align:top; } td.k { font-weight:bold; white-space:nowrap; }
+.cols { display:flex; gap:30px; } .cols > div { flex:1; }
+</style></head><body>
+<h1>Malek Rihani</h1>
+<div class="sub"><b>Ingénieur IA – Deep Learning, LLM &amp; MLOps</b> – PyTorch, TensorFlow, Docker, Python</div>
+<div class="contact">Tunis, Tunisie (mobile en France) • malek.rihani090@gmail.com • +33 6 71 60 08 27 • +216 51 841 996<br>malekrihani.vercel.app • linkedin.com/in/malek-rihani • github.com/MalekRihani</div>
+
+<h2>Profil</h2>
+<p style="margin:2px 0">Titulaire d’un <b>Master en Data Science</b>, avec un stage de recherche de 6 mois en deep learning en France (travaux acceptés à <b>VISAPP 2027</b>) et une expérience d’accompagnement d’équipes métier en banque. J’entraîne et évalue des modèles de vision et des systèmes à base de <b>LLM</b>, et je les rends utilisables (API, conteneurs, documentation, code ouvert). J’aime expliquer l’IA à des publics variés et je souhaite développer mon expertise en <b>calcul HPC</b> au sein d’un centre de calcul.</p>
+
+<h2>Compétences</h2>
+<table>
+<tr><td class="k">Deep learning</td><td>PyTorch, TensorFlow, CNN, détection et estimation de pose (YOLOv8), suivi multi-objets, augmentation de données</td></tr>
+<tr><td class="k">LLM &amp; IA générative</td><td>Agents LangGraph, RAG, embeddings multilingues, ChromaDB, modèles Llama et GPT, évaluation automatisée</td></tr>
+<tr><td class="k">MLOps &amp; données</td><td>Docker, MLflow, Git, GitHub Actions (CI), pytest, FastAPI, Flask, ETL, SQL, pandas, données ouvertes et reproductibles</td></tr>
+<tr><td class="k">Évaluation</td><td>Jeux de référence, validation temporelle, intervalles de confiance (bootstrap), analyse d’erreurs</td></tr>
+</table>
+
+<h2>Expérience</h2>
+<div class="row"><span>Stagiaire de recherche — Deep Learning &amp; Vision par ordinateur</span><span>avr. 2026 – sept. 2026</span></div>
+<div class="inst">Institut Pascal, Université Clermont Auvergne, France</div>
+<ul>
+<li>Conception de pipelines complets en Python : nettoyage, préparation et augmentation des images, constitution des jeux d’entraînement et de validation.</li>
+<li>Implémentation, entraînement et comparaison de plusieurs architectures en PyTorch et TensorFlow ; définition des métriques et suivi des expériences pour la reproductibilité ; travaux acceptés à <b>VISAPP 2027</b>.</li>
+</ul>
+<div class="row"><span>Stagiaire Data Science</span><span>janv. 2024 – avr. 2024</span></div>
+<div class="inst">BIAT – Banque Internationale Arabe de Tunisie, Tunis</div>
+<ul><li>Recueil et qualification des besoins avec les équipes métier ; préparation des données en SQL et Python ; modèle d’attrition (XGBoost, <b>89 % de recall</b>) mis à disposition via une API REST.</li></ul>
+
+<h2>Projets <span style="font-weight:normal;font-size:9pt">(code, données et résultats publics : github.com/MalekRihani)</span></h2>
+<div class="row"><span>Vitesse de marche par vidéo — vision par ordinateur pour la santé</span><span>2026</span></div>
+<ul><li>Mesure de la vitesse et de la cadence de marche de 12 personnes sur vidéo réelle (YOLOv8-pose, ByteTrack, géométrie du sol) ; détection d’une fréquence d’image erronée qui aurait faussé toutes les vitesses de <b>43 %</b>.</li></ul>
+<div class="row"><span>FinQA Analyst Agent — agent LLM évalué</span><span>2026</span></div>
+<ul><li>Agent LangGraph avec recherche hybride et sources citées, évalué sur <b>1 147</b> questions (77 % de recall@5, +4,4 pts face à TF-IDF) ; publié comme « skill » réutilisable sur Agensi.</li></ul>
+<div class="row"><span>Assistant documentaire RAG et Football SQL Agent</span><span>2026</span></div>
+<ul><li>Assistant qui répond uniquement à partir de documents cités (embeddings multilingues, ChromaDB, Docker) ; agent qui interroge une base SQL en lecture seule (FastAPI).</li></ul>
+
+<h2>Formation</h2>
+<div class="row"><span>Master en Science des Données et Recherche d’Information</span><span>2024 – 2026</span></div>
+<div class="inst">ISAMM, Université de la Manouba</div>
+<div class="row"><span>Licence en Informatique de Gestion — mention Très Bien (16,02/20 en dernière année)</span><span>2021 – 2024</span></div>
+<div class="inst">ESEN, Université de la Manouba</div>
+
+<h2>Certifications &amp; Langues</h2>
+<div>NVIDIA Deep Learning • DataCamp AI Engineer for Data Scientists Associate • IBM Data Science &nbsp;|&nbsp; <b>Français, anglais</b> — courant • <b>Arabe</b> — langue maternelle</div>
+</body></html>
