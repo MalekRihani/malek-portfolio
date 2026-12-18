@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 10mm 13mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.0pt; color:#222; line-height:1.28; margin:0; }
+h1 { text-align:center; color:#1f3c66; font-family:"DejaVu Sans",Arial,sans-serif; font-size:21pt; margin:0 0 2px; }
+.sub { text-align:center; font-size:9.4pt; color:#333; }
+.contact { text-align:center; font-size:8.8pt; color:#1f3c66; margin-top:2px; }
+h2 { font-family:"DejaVu Sans",Arial,sans-serif; color:#1f3c66; font-size:10.5pt; margin:6px 0 2px; border-bottom:1.2px solid #1f3c66; padding-bottom:1px; }
+.row { display:flex; justify-content:space-between; font-weight:bold; margin-top:4px; }
+.row span:last-child { font-weight:normal; color:#555; white-space:nowrap; }
+.inst { color:#2a5c9a; font-style:italic; }
+ul { margin:2px 0; padding-left:16px; } li { margin:1px 0; }
+td { padding:0.5px 10px 0.5px 0; vertical-align:top; } td.k { font-weight:bold; white-space:nowrap; }
+.cols { display:flex; gap:30px; } .cols > div { flex:1; }
+</style></head><body>
+<h1>Malek Rihani</h1>
+<div class="sub"><b>Data Analyst Football</b> – Données événementielles, modèle xG, SQL &amp; Python, tracking vidéo</div>
+<div class="contact">Le Puy-en-Velay (43), France • +33 6 71 60 08 27 • malek.rihani090@gmail.com<br>Portfolio : malekrihani.vercel.app • github.com/MalekRihani • linkedin.com/in/malek-rihani</div>
+
+<h2>Profil</h2>
+<p style="margin:2px 0">Data scientist (Master en Data Science), passionné de football et d’analyse de la performance. J’ai construit mes propres outils sur les données publiques StatsBomb : un modèle d’expected goals validé sur des matchs non vus, un agent qui répond à des questions de recrutement en SQL sur 230 matchs, et du suivi de joueurs à partir de vidéo de match. Stage de recherche en vision par ordinateur à l’Institut Pascal de Clermont-Ferrand (travaux acceptés à <b>VISAPP 2027</b>). Rigoureux, pédagogue, à l’aise pour expliquer des chiffres à des entraîneurs et à des non-spécialistes.</p>
+
+<h2>Projets football et sport <span style="font-weight:normal;font-size:9pt">(code et résultats publics sur GitHub)</span></h2>
+<div class="row"><span>Modèle Expected Goals (xG) — github.com/MalekRihani/football-xg-model</span><span>2026</span></div>
+<ul><li>Probabilité de but sur <b>5 606 tirs</b> (Coupes du monde 2018 et 2022, Euros 2020 et 2024, données StatsBomb) à partir de 8 variables (distance, angle, tête, première intention, pression, contre-attaque…) ; validation par match, calibration, comparaison au modèle professionnel StatsBomb : AUC <b>0,786</b> sur matchs non vus (StatsBomb : 0,828).</li></ul>
+<div class="row"><span>Agent SQL Football — github.com/MalekRihani/football-sql-agent</span><span>2026</span></div>
+<ul><li>Agent IA qui répond en langage naturel (« meilleurs buteurs », « tirs par joueur ») en écrivant et exécutant du SQL en lecture seule sur <b>230 matchs et 5 687 tirs</b> ; chaque réponse montre sa requête pour être vérifiable (LangGraph, SQLite, FastAPI).</li></ul>
+<div class="row"><span>Suivi de joueurs en vidéo — github.com/MalekRihani/football-player-tracking</span><span>2026</span></div>
+<ul><li>Détection et suivi des joueurs et du ballon dans des images de match, affectation aux équipes par couleur de maillot, cartes de chaleur et statistiques de déplacement (YOLOv8, ByteTrack, OpenCV).</li></ul>
+<div class="row"><span>Prédiction sportive : NBA et Formule 1</span><span>2026</span></div>
+<ul><li>Prédiction des vainqueurs NBA sur 15 549 matchs avec un classement Elo maison ; simulateur de courses de F1 (10 000 courses Monte-Carlo par Grand Prix) testé à l’aveugle sur des saisons non vues.</li></ul>
+
+<h2>Compétences</h2>
+<table>
+<tr><td class="k">Données football</td><td>Données événementielles (StatsBomb), modèles xG et de tirs, indicateurs joueurs et équipes, tracking vidéo</td></tr>
+<tr><td class="k">Analyse</td><td>Python (pandas, NumPy, Matplotlib), SQL (PostgreSQL, SQLite), nettoyage et contrôle qualité des données</td></tr>
+<tr><td class="k">Modélisation</td><td>scikit-learn, XGBoost, calibration, classements Elo, simulation Monte-Carlo</td></tr>
+<tr><td class="k">Restitution</td><td>Tableaux de bord (Power BI / DAX, Chart.js), rapports visuels, documentation claire</td></tr>
+</table>
+
+<h2>Expérience</h2>
+<div class="row"><span>Stagiaire de recherche — Deep Learning &amp; Vision par ordinateur</span><span>avr. 2026 – sept. 2026</span></div>
+<div class="inst">Institut Pascal, Université Clermont Auvergne, Clermont-Ferrand</div>
+<ul><li>Pipelines Python de préparation des données, entraînement et comparaison de modèles, définition des métriques ; travaux acceptés à <b>VISAPP 2027</b>.</li></ul>
+<div class="row"><span>Stagiaire Data Science</span><span>janv. 2024 – avr. 2024</span></div>
+<div class="inst">BIAT – Banque Internationale Arabe de Tunisie</div>
+<ul><li>Échanges avec les équipes métier pour traduire leurs questions en analyses ; modèle de prédiction (XGBoost, <b>89 % de recall</b>) mis à leur disposition via une API.</li></ul>
+
+<h2>Formation</h2>
+<div class="row"><span>Master en Science des Données et Recherche d’Information</span><span>2024 – 2026</span></div>
+<div class="inst">ISAMM, Université de la Manouba</div>
+<div class="row"><span>Licence en Informatique de Gestion — mention Très Bien</span><span>2021 – 2024</span></div>
+<div class="inst">ESEN, Université de la Manouba</div>
+
+<h2>Langues</h2>
+<div><b>Français, anglais</b> — courant • <b>Arabe</b> — langue maternelle</div>
+</body></html>
