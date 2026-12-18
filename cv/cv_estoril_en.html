@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 10mm 13mm; }
+body { font-family: "DejaVu Serif", Georgia, serif; font-size: 9.0pt; color:#222; line-height:1.28; margin:0; }
+h1 { text-align:center; color:#1f3c66; font-family:"DejaVu Sans",Arial,sans-serif; font-size:21pt; margin:0 0 2px; }
+.sub { text-align:center; font-size:9.4pt; color:#333; }
+.contact { text-align:center; font-size:8.8pt; color:#1f3c66; margin-top:2px; }
+h2 { font-family:"DejaVu Sans",Arial,sans-serif; color:#1f3c66; font-size:10.5pt; margin:6px 0 2px; border-bottom:1.2px solid #1f3c66; padding-bottom:1px; }
+.row { display:flex; justify-content:space-between; font-weight:bold; margin-top:4px; }
+.row span:last-child { font-weight:normal; color:#555; white-space:nowrap; }
+.inst { color:#2a5c9a; font-style:italic; }
+ul { margin:2px 0; padding-left:16px; } li { margin:1px 0; }
+td { padding:0.5px 10px 0.5px 0; vertical-align:top; } td.k { font-weight:bold; white-space:nowrap; }
+.cols { display:flex; gap:30px; } .cols > div { flex:1; }
+</style></head><body>
+<h1>Malek Rihani</h1>
+<div class="sub"><b>Football Data Analyst</b> – Event data, xG modelling, SQL &amp; Python, video tracking</div>
+<div class="contact">Tunis, Tunisia (ready to relocate) • malek.rihani090@gmail.com • +216 51 841 996 • +33 6 71 60 08 27<br>Portfolio: malekrihani.vercel.app • github.com/MalekRihani • linkedin.com/in/malek-rihani</div>
+
+<h2>Summary</h2>
+<p style="margin:2px 0">Data scientist (Master’s in Data Science) with a strong interest in football recruitment. I have built my own football models on public StatsBomb event data: an expected-goals model validated on unseen matches, an agent that answers scouting-style questions with SQL over 230 matches, and player tracking from match video. I care about honest evaluation: comparing against professional benchmarks, validating on unseen games, and showing the evidence behind every number. Research internship in France (work accepted at <b>VISAPP 2027</b>); fluent in English and French.</p>
+
+<h2>Football &amp; sports analytics projects <span style="font-weight:normal;font-size:9pt">(code and results public on GitHub)</span></h2>
+<div class="row"><span>Football Expected Goals (xG) model — github.com/MalekRihani/football-xg-model</span><span>2026</span></div>
+<ul><li>Goal-probability model trained on <b>5,606 open-play shots</b> from the 2018 &amp; 2022 World Cups and Euro 2020 &amp; 2024 (StatsBomb open data), with 8 features (distance, shooting angle, header, first-time, under pressure, counter-attack, set-piece origin…); validated by match, calibrated, and benchmarked against StatsBomb’s professional xG: ROC AUC <b>0.786</b> on unseen matches (StatsBomb: 0.828).</li></ul>
+<div class="row"><span>Football SQL Agent — github.com/MalekRihani/football-sql-agent</span><span>2026</span></div>
+<ul><li>LLM agent that answers questions in plain language (“top scorers”, “shots by player”) by writing and running read-only SQL on a database of <b>230 matches and 5,687 shots</b>; every answer shows its SQL so analysts can check it (LangGraph, SQLite, FastAPI).</li></ul>
+<div class="row"><span>Football Player Tracking — github.com/MalekRihani/football-player-tracking</span><span>2026</span></div>
+<ul><li>Detects and tracks players and the ball in match footage, assigns players to teams by shirt colour, and outputs heatmaps and movement statistics (YOLOv8, ByteTrack, OpenCV, K-Means).</li></ul>
+<div class="row"><span>Sports prediction: NBA outcomes and F1 race forecasting</span><span>2026</span></div>
+<ul><li>NBA winner prediction from 15,549 games with a custom Elo rating; F1 race simulator (10,000 Monte Carlo races per Grand Prix) tested blind on unseen seasons, with probability calibration.</li></ul>
+
+<h2>Skills</h2>
+<table>
+<tr><td class="k">Football data</td><td>Event data (StatsBomb open data), xG and shot modelling, player and team metrics, tracking from video</td></tr>
+<tr><td class="k">Data &amp; analysis</td><td>Python (pandas, NumPy, Matplotlib), SQL (PostgreSQL, SQLite), data cleaning, data-quality checks</td></tr>
+<tr><td class="k">Modelling</td><td>scikit-learn, XGBoost, calibration, Elo ratings, Monte Carlo simulation, validation on unseen data</td></tr>
+<tr><td class="k">Communication</td><td>Dashboards (Power BI/DAX, Chart.js), visual reports, clear write-ups on GitHub and my portfolio</td></tr>
+</table>
+
+<h2>Experience</h2>
+<div class="row"><span>Research Intern — Deep Learning &amp; Computer Vision</span><span>Apr. 2026 – Sept. 2026</span></div>
+<div class="inst">Institut Pascal, Clermont Auvergne University, France</div>
+<ul><li>Built Python data pipelines, trained and compared deep learning models, and defined evaluation metrics; work accepted at <b>VISAPP 2027</b>.</li></ul>
+<div class="row"><span>Data Science Intern</span><span>Jan. 2024 – Apr. 2024</span></div>
+<div class="inst">BIAT – Banque Internationale Arabe de Tunisie, Tunis</div>
+<ul><li>Worked with business teams to turn their questions into analyses; built a churn model (XGBoost, <b>89% recall</b>) and delivered it to them as an API.</li></ul>
+
+<h2>Education</h2>
+<div class="row"><span>Master’s in Data Science and Information Retrieval</span><span>2024 – 2026</span></div>
+<div class="inst">ISAMM, University of Manouba, Tunisia</div>
+<div class="row"><span>Bachelor’s in Business Computing — highest honours (16.02/20 in final year)</span><span>2021 – 2024</span></div>
+<div class="inst">ESEN, University of Manouba, Tunisia</div>
+
+<h2>Languages</h2>
+<div><b>English, French</b> — fluent • <b>Arabic</b> — native</div>
+</body></html>
